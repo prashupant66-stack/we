@@ -1,0 +1,39 @@
+/* Photo slider — additive only. Turns each .gallery into a swipeable carousel. */
+.js .story-chapter .gallery{
+  display:flex;gap:15px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scrollbar-width:none;padding:10px 12px 14px;cursor:grab;position:relative;justify-content:flex-start;
+}
+.js .story-chapter .gallery::-webkit-scrollbar{display:none}
+.js .story-chapter .gallery.is-dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+.js .story-chapter .gallery .photo{flex:0 0 min(78%,340px);width:auto;grid-column:auto;justify-self:auto;scroll-snap-align:center}
+/* centre short rows (e.g. chapter 4 on desktop) but stay fully scrollable when they overflow */
+.js .story-chapter .gallery .photo:first-child{margin-left:auto}.js .story-chapter .gallery .photo:last-child{margin-right:auto}
+.js .story-chapter .gallery .photo img{
+  transform:scale(.95);opacity:.78;
+  transition:transform .6s cubic-bezier(.22,.7,.2,1),opacity .6s ease;
+}
+.js .story-chapter .gallery .photo.is-active img{transform:scale(1);opacity:1}
+.js .story-chapter .gallery.is-dragging img{pointer-events:none}
+
+.slider-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
+.slider-controls[hidden]{display:none}
+.slider-btn{
+  width:40px;height:40px;border-radius:50%;border:1px solid #fff;
+  background:linear-gradient(145deg,#fff,#f8e3ef);color:#946e9b;font:20px/1 Arial,sans-serif;
+  box-shadow:0 6px 18px #9d7aa52a;transition:transform .2s,opacity .2s;
+}
+.slider-btn:hover{transform:translateY(-2px)}
+.slider-btn:disabled{opacity:.35;cursor:default;transform:none}
+.slider-dots{display:flex;gap:8px}
+.slider-dot{
+  width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#dcc3d8;
+  transition:width .3s ease,background .3s ease;
+}
+.slider-dot.is-active{width:24px;background:linear-gradient(90deg,#e99fbe,#bca5df)}
+
+@media (prefers-reduced-motion:reduce){
+  .js .story-chapter .gallery{scroll-behavior:auto}
+  .js .story-chapter .gallery .photo img{transition:none}
+}

@@ -1,0 +1,16 @@
+/* Scroll-linked motion for photos and videos — additive only.
+   Uses the individual `rotate` / `translate` / `scale` properties so it never fights the
+   `transform` rules in enhance.css. */
+.js .story-chapter .gallery{perspective:900px}
+.js .story-chapter .gallery .photo{
+  rotate:0 1 0 var(--ry,0deg);                /* 3D turn as a photo slides away from centre */
+  translate:0 var(--fy,0px);                  /* gentle float while the page scrolls */
+  transform-origin:50% 50%;backface-visibility:hidden}
+.js .video-story{perspective:1100px}
+.js .video-story video{
+  translate:var(--vx,0px) 0;scale:var(--vs,1);rotate:1 .6 0 var(--vr,0deg);will-change:translate,scale,rotate}
+.js .video-story .video-note{
+  translate:var(--nx,0px) 0;opacity:var(--no,1);will-change:translate,opacity}
+#content{overflow-x:clip}@supports not (overflow:clip){#content{overflow-x:hidden}}
+@media (prefers-reduced-motion:reduce){
+  .js .story-chapter .gallery .photo,.js .video-story video,.js .video-story .video-note{rotate:none;translate:none;scale:none;opacity:1}}

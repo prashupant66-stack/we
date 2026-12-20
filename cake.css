@@ -1,0 +1,38 @@
+/* Bouquet + birthday cake — additive. */
+.bouquet-panel{background:linear-gradient(145deg,#fff,#f4e4f2);border-radius:25px;padding:26px 12px 18px;box-shadow:0 12px 32px #9b79a522;text-align:center}
+.bouquet-svg{width:min(100%,380px);height:auto;display:block;margin:auto;overflow:visible}
+.bq-sway{transform-origin:210px 440px;animation:bqSway 6s ease-in-out infinite}
+@keyframes bqSway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+.tulip-h{transform-box:fill-box}.lily-h{transform-box:fill-box}
+.bq-sparks path{transform-box:fill-box;transform-origin:center;animation:bqTwinkle 2.6s ease-in-out infinite}
+.bq-sparks path:nth-child(2){animation-delay:.8s}.bq-sparks path:nth-child(3){animation-delay:1.6s}
+@keyframes bqTwinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+
+#candles{display:none!important}
+.cake-btn{display:block;width:min(100%,440px);margin:22px auto 4px;padding:0;border:0;background:none;border-radius:24px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cake-btn:focus-visible{outline:3px solid #c9a3dc;outline-offset:6px}
+.cake-svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 14px 22px #9275a533);transition:transform .3s}
+.cake-btn:hover .cake-svg{transform:translateY(-3px)}
+.cake-hint{font:12px Arial,sans-serif;letter-spacing:.08em;color:#9b84a5;margin-bottom:6px;transition:opacity .4s}
+
+.flame,.flick{transform-box:fill-box;transform-origin:50% 100%}
+.flame{transform:scale(0);opacity:0;transition:transform .7s cubic-bezier(.3,1.7,.5,1) calc(var(--i)*.3s),opacity .35s ease calc(var(--i)*.3s)}
+.glow{opacity:0;transition:opacity .8s ease calc(var(--i,0)*.3s)}
+.cake-btn.lit .flame{transform:scale(1);opacity:1}
+.cake-btn.lit .glow{opacity:1;animation:cakeGlow 1.6s ease-in-out infinite alternate}
+.cake-btn.lit .flick{animation:cakeFlick 1.1s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.35s)}
+@keyframes cakeFlick{0%{transform:scale(1,1) skewX(0)}35%{transform:scale(.94,1.07) skewX(-3deg)}70%{transform:scale(1.04,.95) skewX(3deg)}100%{transform:scale(.97,1.04) skewX(-1deg)}}
+@keyframes cakeGlow{from{transform:scale(.92);opacity:.75}to{transform:scale(1.08);opacity:1}}
+.glow{transform-box:fill-box;transform-origin:center}
+/* blow-out: flames lean away, vanish, smoke curls up */
+.cake-btn.blow .flame{transform:translateX(16px) skewX(-30deg) scale(.5,.3);opacity:0;transition:transform .4s ease,opacity .35s ease;transition-delay:calc(var(--i)*.08s)}
+.cake-btn.blow .glow{opacity:0;transition:opacity .4s}
+.smoke path{stroke-dasharray:120;stroke-dashoffset:120}
+.cake-btn.blow .smoke path{animation:cakeSmoke 2.6s ease-out forwards;animation-delay:calc(var(--i)*.12s + .15s)}
+@keyframes cakeSmoke{0%{opacity:0;stroke-dashoffset:120;transform:translateY(0)}20%{opacity:.85}100%{opacity:0;stroke-dashoffset:0;transform:translateY(-26px)}}
+.spark path{transform-box:fill-box;transform-origin:center;opacity:0;transition:opacity .6s}
+.cake-btn.lit .spark path{animation:bqTwinkle 2s ease-in-out infinite}
+.cake-btn.lit .spark path:nth-child(2){animation-delay:.5s}.cake-btn.lit .spark path:nth-child(3){animation-delay:1s}.cake-btn.lit .spark path:nth-child(4){animation-delay:1.5s}
+.cake-btn.out-state .cake-svg{animation:cakeWobble .6s}
+@keyframes cakeWobble{30%{transform:scale(1.025)}60%{transform:scale(.99)}}
+@media (prefers-reduced-motion:reduce){.bq-sway,.bq-sparks path{animation:none}.cake-btn.lit .flick,.cake-btn.lit .glow{animation:none}.flame{transition:none}}
